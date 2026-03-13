@@ -1,63 +1,116 @@
-# Smart Class Check-in & Learning Reflection App
+Smart Class Check-in & Learning Reflection App
 
-แอปเช็คชื่อเข้าเรียนด้วย GPS + QR และบันทึก Reflection ก่อน/หลังเรียน
+Course: 1305216 Mobile Application Development
+Student: [ใส่ชื่อ-รหัสนักศึกษา]
+Firebase URL: https://smart-class-check-in.web.app
+GitHub: https://github.com/Puputtararak-06/Smart-Class-Check-in
 
-## Tech Stack
 
-- Flutter (Dart)
-- Firebase Firestore
-- geolocator (Location)
-- mobile_scanner (QR Scanner)
-- shared_preferences / uuid
+📋 Problem Statement
+ระบบเช็คชื่อนักศึกษาแบบเดิมไม่สามารถยืนยันได้ว่านักศึกษาอยู่ในห้องเรียนจริง และไม่มีระบบที่ช่วยให้นักศึกษาสะท้อนการเรียนรู้ของตนเองได้อย่างเป็นระบบ
+ระบบนี้แก้ปัญหาด้วย:
 
-## Dependencies ที่ตั้งค่าไว้แล้ว
+✅ ยืนยันการมาเรียนด้วย GPS Location + QR Code
+✅ เก็บข้อมูล Pre/Post-class Reflection ของนักศึกษาในแต่ละคาบ
 
-ใน `pubspec.yaml` มีแพ็กเกจตาม PRD ครบแล้ว:
 
-- `firebase_core`
-- `cloud_firestore`
-- `geolocator`
-- `mobile_scanner`
-- `shared_preferences`
-- `uuid`
+🚀 Features
+Feature 1: Check-in (ก่อนเรียน)
 
-และได้ตั้งค่า permission พื้นฐานแล้ว:
+บันทึก GPS Location อัตโนมัติ
+สแกน QR Code เพื่อยืนยันห้องเรียน (validate ว่าเป็น QR check-in เท่านั้น)
+กรอก Pre-class Reflection:
 
-- Android: internet, camera, coarse/fine location
-- iOS: camera usage description, location usage description
+หัวข้อที่เรียนครั้งที่แล้ว
+หัวข้อที่คาดว่าจะเรียนวันนี้
+อารมณ์ก่อนเรียน (1–5)
 
-## Setup เพื่อให้ Firebase ใช้งานได้จริง
 
-> โค้ดโครงสร้างเดิมยังคงไว้ ไม่ได้เปลี่ยน flow ของหน้าจอ
 
-1) ติดตั้ง dependency
+Feature 2: Finish Class (หลังเรียน)
 
-```bash
-flutter pub get
-```
+สแกน QR Code อีกครั้ง (validate ว่าเป็น QR finish เท่านั้น)
+บันทึก GPS Location
+กรอก Post-class Reflection:
 
-2) เชื่อม Firebase project (แนะนำใช้ FlutterFire CLI)
+สิ่งที่ได้เรียนรู้วันนี้
+Feedback ต่อวิชา/อาจารย์
 
-```bash
-dart pub global activate flutterfire_cli
-flutterfire configure
-```
 
-คำสั่งนี้จะสร้าง/ตั้งค่าไฟล์ที่จำเป็น เช่น `lib/firebase_options.dart`, `android/app/google-services.json`, `ios/Runner/GoogleService-Info.plist`
 
-3) ตรวจสอบโค้ด
+Feature 3: Data Storage
 
-```bash
-flutter analyze
-```
+บันทึกข้อมูลทั้งหมดลง Firebase Firestore
 
-4) รันแอป
 
-```bash
-flutter run
-```
+🗂️ User Flow
+[Launch App]
+     │
+     ▼
+[Splash Screen] → เช็ค student_id ใน SharedPreferences
+     │
+     ├── ไม่มี → [Setup Screen] กรอกชื่อ + รหัสนักศึกษา
+     │
+     └── มี → [Home Screen]
+                    │
+                    ├──► [Check-in]
+                    │         ├── รับ GPS อัตโนมัติ
+                    │         ├── สแกน QR Code (validate CLASS-IT301-CHECKIN-2025)
+                    │         ├── กรอก Pre-class Form
+                    │         └── บันทึกลง Firestore ✅
+                    │
+                    └──► [Finish Class]
+                              ├── รับ GPS อัตโนมัติ
+                              ├── สแกน QR Code (validate CLASS-IT301-FINISH-2025)
+                              ├── กรอก Post-class Form
+                              └── Update ข้อมูลใน Firestore ✅
 
-## หมายเหตุ
+🗄️ Data Fields
+Check-in Record
+FieldTypeDescriptionidStringUUID ของ documentstudentIdStringรหัส - ชื่อนักศึกษาlat / lngDoubleGPS CoordinatescheckinTimeTimestampเวลาเช็คชื่อqrValueStringค่าจาก QR CodeprevTopicStringหัวข้อที่เรียนครั้งที่แล้วexpectedTopicStringหัวข้อที่คาดว่าจะเรียนmoodBeforeInt (1–5)อารมณ์ก่อนเรียน
+Finish Class Record (update เพิ่มใน document เดิม)
+FieldTypeDescriptionfinishTimeTimestampเวลาปิดคาบfinishLat / finishLngDoubleGPS ตอนจบคาบlearnedTodayStringสิ่งที่ได้เรียนรู้feedbackStringFeedback ต่ออาจารย์/วิชา
 
-- หากยังไม่ได้เชื่อม Firebase จริง การเรียก Firestore จะใช้งานไม่ได้ที่ runtime
-- โปรเจกต์นี้เป็น MVP: ไม่มีระบบ Login/Auth ตาม PRD
+🛠️ Tech Stack
+LayerTechnologyFrontend / MobileFlutter (Dart)DatabaseFirebase FirestoreAuthenticationSharedPreferences (device-based, MVP)Locationgeolocator packageQR Scannermobile_scanner packageDeploymentFirebase Hosting
+
+⚙️ Setup & Run
+Prerequisites
+
+Flutter SDK
+Firebase CLI (npm install -g firebase-tools)
+Android Studio / VS Code
+
+1. Clone repo
+bashgit clone https://github.com/Puputtararak-06/Smart-Class-Check-in.git
+cd Smart-Class-Check-in
+2. Install dependencies
+bashflutter pub get
+3. Setup Firebase
+ไฟล์ที่จำเป็นต้องสร้าง/ตั้งค่าเอง:
+
+lib/firebase_options.dart
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+
+4. Run app
+bashflutter run
+5. Build & Deploy
+bashflutter build web --release
+firebase deploy --only hosting
+
+📁 Project Structure
+lib/
+├── main.dart                  # Entry point + routing
+├── firebase_options.dart      # Firebase config
+├── models/
+│   └── checkin_model.dart     # Data model
+├── screens/
+│   ├── student_info_screen.dart  # Setup screen
+│   ├── home_screen.dart          # Home
+│   ├── checkin_screen.dart       # Check-in
+│   └── finish_screen.dart        # Finish class
+├── services/
+│   └── firestore_service.dart    # Firebase + GPS service
+└── widgets/
+    └── mood_selector.dart        # Mood emoji widget
