@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "206476812745",
+    "project_id": "smart-class-check-in",
+    "storage_bucket": "smart-class-check-in.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:206476812745:android:b7586126bb4e9cadcb0818",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_checkinapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWetM1akXmxK86umyJKR1w6wqRorLyWuY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

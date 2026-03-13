@@ -1,0 +1,37 @@
+name: flutter_application_checkinapp
+description: Smart Class Check-in & Learning Reflection App
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase
+  firebase_core: ^2.27.0
+  cloud_firestore: ^4.15.0
+
+  # GPS Location
+  geolocator: ^11.0.0
+
+  # QR Code Scanner
+  mobile_scanner: ^5.1.0
+
+  # Shared Preferences (local storage backup)
+  shared_preferences: ^2.2.2
+
+  # UUID (สร้าง unique ID)
+  uuid: ^4.3.3
+
+  cupertino_icons: ^1.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
